@@ -1,5 +1,6 @@
 <script setup>
 import HotelRegistration from './components/HotelRegistration.vue';
+import BookingInterface from './components/BookingInterface.vue';
 </script>
 
 <template>
@@ -8,5 +9,6 @@ import HotelRegistration from './components/HotelRegistration.vue';
       CorpHotel MVP
     </h1>
     <HotelRegistration />
+    <BookingInterface />
   </div>
 </template>
