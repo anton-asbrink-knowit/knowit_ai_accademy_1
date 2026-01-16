@@ -19,11 +19,11 @@
 ## Phase 2: Bokningsflödet (Målgrupp: De anställda)
 **Goal:** Enable users to search and book rooms with inventory checks.
 
-- [ ] **Core Logic**
-    - [ ] Define `User` model (Simple ID/Name)
-    - [ ] Implement `BookingManager`
-    - [ ] Implement availability checking (Real-time, prevent double bookings)
-    - [ ] Store active bookings in memory
+- [x] **Core Logic**
+    - [x] Define `User` model (Simple ID/Name)
+    - [x] Implement `BookingManager`
+    - [x] Implement availability checking (Real-time, prevent double bookings)
+    - [x] Store active bookings in memory
 - [ ] **UI Implementation**
     - [ ] User Login simulation (Input name)
     - [ ] Search interface (Date range, Hotel selection)
