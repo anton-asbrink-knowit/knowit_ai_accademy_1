@@ -27,6 +27,10 @@ class InventoryManager {
     getHotels() {
         return this.hotels;
     }
+
+    getHotel(name) {
+        return this.hotels.find(h => h.name === name);
+    }
 }
 
 // Singleton instance
