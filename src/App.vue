@@ -1,6 +1,7 @@
 <script setup>
 import HotelRegistration from './components/HotelRegistration.vue';
 import BookingInterface from './components/BookingInterface.vue';
+import AdminDashboard from './components/AdminDashboard.vue';
 </script>
 
 <template>
@@ -10,5 +11,6 @@ import BookingInterface from './components/BookingInterface.vue';
     </h1>
     <HotelRegistration />
     <BookingInterface />
+    <AdminDashboard />
   </div>
 </template>

@@ -1,5 +1,7 @@
 import { Booking } from '../models/Booking.js';
 import { inventoryManager } from './InventoryManager.js';
+import { policyEngine } from './PolicyEngine.js';
+import { companyManager } from './CompanyManager.js';
 
 class BookingManager {
     constructor() {
@@ -15,6 +17,14 @@ class BookingManager {
         const totalRooms = hotel.getRoomCount(roomType);
         if (totalRooms === 0) {
             throw new Error(`Room type "${roomType}" does not exist or has 0 inventory at ${hotelName}`);
+        }
+
+        // Check company policy
+        const userCompany = companyManager.getCompanyForUser(user.id);
+        if (userCompany) {
+            if (!policyEngine.isBookingAllowed(userCompany.name, roomType)) {
+                throw new Error(`Booking denied due to company policy: ${userCompany.name} employees cannot book ${roomType}`);
+            }
         }
 
         if (!this.isRoomAvailable(hotelName, roomType, checkIn, checkOut)) {

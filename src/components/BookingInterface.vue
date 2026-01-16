@@ -4,6 +4,7 @@ import { inventoryManager } from '../core/managers/InventoryManager';
 import { bookingManager } from '../core/managers/BookingManager';
 import { User } from '../core/models/User';
 
+const userId = ref('');
 const userName = ref('');
 const selectedHotel = ref('');
 const selectedRoomType = ref('');
@@ -22,14 +23,14 @@ const availableRoomTypes = computed(() => {
 });
 
 const handleBook = () => {
-  if (!userName.value) {
-    feedback.value = "Please enter your name";
+  if (!userName.value || !userId.value) {
+    feedback.value = "Please enter your Employee ID and Name";
     isSuccess.value = false;
     return;
   }
   
   try {
-    const user = new User(Date.now().toString(), userName.value);
+    const user = new User(userId.value, userName.value);
     const booking = bookingManager.bookRoom(
       user,
       selectedHotel.value,
@@ -51,9 +52,15 @@ const handleBook = () => {
   <div class="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto mt-6">
     <h2 class="text-2xl font-bold mb-4">Book a Room</h2>
 
-    <div class="mb-4">
-      <label class="block text-gray-700 font-bold mb-2">My Name</label>
-      <input v-model="userName" type="text" placeholder="Enter your name" class="w-full border p-2 rounded">
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block text-gray-700 font-bold mb-2">Employee ID</label>
+        <input v-model="userId" type="text" placeholder="Your Employee ID" class="w-full border p-2 rounded">
+      </div>
+      <div>
+        <label class="block text-gray-700 font-bold mb-2">Full Name</label>
+        <input v-model="userName" type="text" placeholder="Enter your name" class="w-full border p-2 rounded">
+      </div>
     </div>
 
     <div class="grid grid-cols-2 gap-4 mb-4">
