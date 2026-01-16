@@ -24,11 +24,11 @@
     - [x] Implement `BookingManager`
     - [x] Implement availability checking (Real-time, prevent double bookings)
     - [x] Store active bookings in memory
-- [ ] **UI Implementation**
-    - [ ] User Login simulation (Input name)
-    - [ ] Search interface (Date range, Hotel selection)
-    - [ ] Display availability results
-    - [ ] "Book" action with immediate success/failure feedback
+- [x] **UI Implementation**
+    - [x] User Login simulation (Input name)
+    - [x] Search interface (Date range, Hotel selection)
+    - [x] Display availability results
+    - [x] "Book" action with immediate success/failure feedback
 
 ## Phase 3: Administration & Regelverk (Målgrupp: Företagsadministratörer)
 **Goal:** Company management and booking policies.
